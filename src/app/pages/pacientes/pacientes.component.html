@@ -1,0 +1,71 @@
+<div class="container mt-4">
+
+  <h2 class="text-center mb-4">Gestión de Pacientes</h2>
+
+  <div class="card p-3 mb-4">
+    <form [formGroup]="form" (ngSubmit)="guardar()">
+
+      <div class="row">
+        <div class="col-md-4">
+          <input class="form-control mb-2" placeholder="DNI" formControlName="dni">
+        </div>
+        <div class="col-md-4">
+          <input class="form-control mb-2" placeholder="Nombres" formControlName="nombres">
+        </div>
+        <div class="col-md-4">
+          <input class="form-control mb-2" placeholder="Apellidos" formControlName="apellidos">
+        </div>
+
+        <div class="col-md-4">
+          <input class="form-control mb-2" placeholder="Edad" type="number" formControlName="edad">
+        </div>
+        <div class="col-md-4">
+          <input class="form-control mb-2" placeholder="Teléfono" formControlName="telefono">
+        </div>
+        <div class="col-md-4">
+          <input class="form-control mb-2" placeholder="Diagnóstico" formControlName="diagnostico">
+        </div>
+      </div>
+
+      <button class="btn btn-primary w-100">
+        {{ editando ? 'Actualizar' : 'Registrar' }}
+      </button>
+    </form>
+  </div>
+
+  <div class="alert alert-info">
+    Pacientes: {{ service.pacientes().length }} / 10
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-bordered">
+      <thead class="table-dark">
+        <tr>
+          <th>DNI</th>
+          <th>Nombres</th>
+          <th>Apellidos</th>
+          <th>Edad</th>
+          <th>Teléfono</th>
+          <th>Diagnóstico</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let p of service.pacientes()">
+          <td>{{ p.dni }}</td>
+          <td>{{ p.nombres }}</td>
+          <td>{{ p.apellidos }}</td>
+          <td>{{ p.edad }}</td>
+          <td>{{ p.telefono }}</td>
+          <td>{{ p.diagnostico }}</td>
+          <td>
+            <button class="btn btn-warning btn-sm me-2" (click)="editar(p)">Editar</button>
+            <button class="btn btn-danger btn-sm" (click)="eliminar(p.id)">Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
