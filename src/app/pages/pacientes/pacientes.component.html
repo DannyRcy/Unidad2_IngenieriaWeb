@@ -6,37 +6,96 @@
     <form [formGroup]="form" (ngSubmit)="guardar()">
 
       <div class="row">
+
+        <!-- DNI -->
         <div class="col-md-4">
-          <input class="form-control mb-2" placeholder="DNI" formControlName="dni">
-        </div>
-        <div class="col-md-4">
-          <input class="form-control mb-2" placeholder="Nombres" formControlName="nombres">
-        </div>
-        <div class="col-md-4">
-          <input class="form-control mb-2" placeholder="Apellidos" formControlName="apellidos">
+          <input type="text" class="form-control mb-1"
+                 placeholder="DNI"
+                 formControlName="dni"
+                 [ngClass]="{'is-invalid': campoInvalido('dni')}">
+
+          <div *ngIf="campoInvalido('dni')" class="invalid-feedback">
+            El DNI debe tener exactamente 8 números.
+          </div>
         </div>
 
+        <!-- Nombres -->
         <div class="col-md-4">
-          <input class="form-control mb-2" placeholder="Edad" type="number" formControlName="edad">
+          <input type="text" class="form-control mb-1"
+                 placeholder="Nombres"
+                 formControlName="nombres"
+                 [ngClass]="{'is-invalid': campoInvalido('nombres')}">
+
+          <div *ngIf="campoInvalido('nombres')" class="invalid-feedback">
+            Mínimo 3 letras y solo texto válido.
+          </div>
         </div>
+
+        <!-- Apellidos -->
         <div class="col-md-4">
-          <input class="form-control mb-2" placeholder="Teléfono" formControlName="telefono">
+          <input type="text" class="form-control mb-1"
+                 placeholder="Apellidos"
+                 formControlName="apellidos"
+                 [ngClass]="{'is-invalid': campoInvalido('apellidos')}">
+
+          <div *ngIf="campoInvalido('apellidos')" class="invalid-feedback">
+            Mínimo 3 letras y solo texto válido.
+          </div>
         </div>
+
+        <!-- Edad -->
         <div class="col-md-4">
-          <input class="form-control mb-2" placeholder="Diagnóstico" formControlName="diagnostico">
+          <input type="number" class="form-control mb-1"
+                 placeholder="Edad"
+                 formControlName="edad"
+                 [ngClass]="{'is-invalid': campoInvalido('edad')}">
+
+          <div *ngIf="campoInvalido('edad')" class="invalid-feedback">
+            Edad válida entre 1 y 120.
+          </div>
         </div>
+
+        <!-- Teléfono -->
+        <div class="col-md-4">
+          <input type="text" class="form-control mb-1"
+                 placeholder="Teléfono"
+                 formControlName="telefono"
+                 [ngClass]="{'is-invalid': campoInvalido('telefono')}">
+
+          <div *ngIf="campoInvalido('telefono')" class="invalid-feedback">
+            El teléfono debe tener 9 números.
+          </div>
+        </div>
+
+        <!-- Diagnóstico -->
+        <div class="col-md-4">
+          <input type="text" class="form-control mb-1"
+                 placeholder="Diagnóstico"
+                 formControlName="diagnostico"
+                 [ngClass]="{'is-invalid': campoInvalido('diagnostico')}">
+
+          <div *ngIf="campoInvalido('diagnostico')" class="invalid-feedback">
+            Mínimo 5 caracteres.
+          </div>
+        </div>
+
       </div>
 
-      <button class="btn btn-primary w-100">
+      <button class="btn btn-primary w-100 mt-2"
+              type="submit"
+              [disabled]="form.invalid">
         {{ editando ? 'Actualizar' : 'Registrar' }}
       </button>
+
     </form>
   </div>
 
+  <!-- CONTADOR -->
   <div class="alert alert-info">
     Pacientes: {{ service.pacientes().length }} / 10
   </div>
 
+  <!-- TABLA -->
   <div class="table-responsive">
     <table class="table table-bordered">
       <thead class="table-dark">
